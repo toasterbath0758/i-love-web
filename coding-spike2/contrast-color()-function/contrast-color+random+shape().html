@@ -9,7 +9,6 @@ function herlaadPagina() {
 <style>
 
 :root {
-
     /*MARK: nieuwe functie random()*/
   --button-color: hsl(random(property-scoped, 0, 360) 50% 50%);
   --button-hover: hsl(random(property-scoped, 0, 360) 50% 70%);
@@ -27,34 +26,12 @@ body {
     background: var(--background-color);
 }
 
-@keyframes bliep {
-  from {
-      clip-path: shape(
-        from 0% 0%,
-        line to 0% 0%,
-        line to 0% 100%,
-        close
-      );
-  }
-
-  to {
-      clip-path: shape(
-        from random(0%, 10%) 0%,
-        line to random(90%, 100%) 0%,
-        line to random(20%, 80%) random(90%, 100%),
-        close
-      );
-  }
-}
-
 button {
     border-style: none;
     align-self: center;
     background: var(--button-color);
     font-family: Verdana, Geneva, Tahoma, sans-serif;
     font-weight: 600;
-
-    /*animation:bliep ease-in-out;*/
 
     height: random(property-scoped, 50px, 500px);
     width: random(property-scoped, 200px, 800px);
@@ -68,7 +45,6 @@ button {
       close
     );
 
-    /*transition: clip-path 0.3s;*/
 
     /*MARK: nieuwe functie contrast-color*/
     color: contrast-color(var(--button-color));
@@ -97,3 +73,4 @@ button {
 <!--// https://developer.mozilla.org/en-US/docs/Web/API/Location/reload-->
 <!--https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/contrast-color-->
 <!--https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/random-->
+<!--https://modern-css.com/reference/types/shape-function/-->
