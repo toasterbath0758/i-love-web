@@ -1,5 +1,5 @@
 <form>
-  <label>Zoekterm <input required></label>
+  <label>Zoekterm <input type="search" required></label>
   <button type="submit">Zoek!</button>
 </form>
 
@@ -7,9 +7,9 @@
   <fieldset>
     <legend>Selecteer een optie</legend>
 
-    <label><input type="radio" name="option" required> Optie 1</label>
-    <label><input type="radio" name="option" required> Optie 2</label>
-    <label><input type="radio" name="option" required> Optie 3</label>
+    <label>optie 1<input type="radio" name="option" required></label>
+    <label>optie 2<input type="radio" name="option" required></label>
+    <label>optie 3<input type="radio" name="option" required></label>
 
     <input type="submit" value="Verstuur">
   </fieldset>
@@ -19,18 +19,50 @@
 form:has(:user-invalid) {
   background: red;
 }
+
+form:has(:user-valid) {
+  background: green;
+}
+
 </style>
 
-<script type="module">
+<!--<script type="module">
 // Stap 1: zoek de input en stop die in een variabele
-let inputElement = document.querySelector('input');
+let inputElementSearch = document.querySelector('input[type="search"]');
+let inputElementRadio = document.querySelector('input[type="radio"]');
+
 // Stap 2: luister naar het invalid event, en wacht tot dat afgevuurd wordt..
-inputElement.addEventListener('invalid', function(ev) {
+inputElementSearch.addEventListener('invalid', function(ev),
+  inputElementSearch.addEventListener('input', function(ev),
 
-  // Stap 3: pas de tekst in de validatiemelding aan
-  inputElement.setCustomValidity('Vul iets in!');
+inputElementRadio.addEventListener('invalid', function(ev),
+  inputElementRadio.addEventListener('input', function(ev){
+
+// Stap 3: pas de tekst in de validatiemelding aan
+inputElementSearch.setCustomValidity('TYPE IETS OM TE ZOEKEN');
+inputElementRadio.setCustomValidity('KIES EEN OPTIE');
 //   console.log(inputElement.setCustomValidity)
+});-->
 
-});
+  <script>
+      // Stap 1 - Zoek de formulier inputs en geef ze custom namen
+      const inputElementSearch = document.querySelector('input[type="search"]');
+      const inputElementRadio = document.querySelector('input[type="radio"]');
+
+      // Stap 2 - Luister naar wanneer velden invalid zijn en we veranderen in dat geval de foutmelding
+      inputElementSearch.addEventListener('invalid', function() {
+          inputElementSearch.setCustomValidity('HERRO');
+      });
+      // Stap 3 - Standaard setCustomValidity zorgt ervoor dat het veld altijd invalid is, dit is de remedy hiervoor om het te resetten
+      inputElementSearch.addEventListener('input', function() {
+          inputElementSearch.setCustomValidity('');
+      });
+
+      inputElementRadio.addEventListener('invalid', function() {
+          inputElementRadio.setCustomValidity('FAAHH');
+      });
+      inputElementRadio.addEventListener('input', function() {
+          inputElementRadio.setCustomValidity('');
+      });
+  </script>
 </script>
-

@@ -1,0 +1,38 @@
+<main>
+<div class="box"><p>hallo</p></div>
+</main>
+<style>
+
+main {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+}
+
+.box {
+    align-self: center;
+    outline: random(property-scoped, 1px, 100px);
+    width: random(property-scoped, 50px, 300px);
+    background-color: hsl(random(property-scoped, 0, 360) 50% 50%);
+    height: random(property-scoped, 50px, 300px);
+    
+        /* De onderste punt komt op een willekeurige plek tussen 30% en 70% */
+        clip-path: shape(from 0 0, line to 100% 0, line to random(10%, 100%) 100%, close);
+    }
+    
+    p {
+        font-size: random(property-scoped, 5px, 300px);
+        align-self: center;
+        padding: 0;
+        margin: 0;
+    }
+}
+
+
+@supports not (order: random(1, 2)) {
+  body::before {
+    content: "Your browser doesn't support the random() function.";
+  }
+}
+</style>
